@@ -1,0 +1,17 @@
+{% extends 'base.html' %} {% block title %}Paiement{% endblock %} {% block
+content %}
+<div class="card shadow p-4">
+  <h2>Paiement de la candidature</h2>
+
+  <div class="alert alert-warning mt-3">
+    Montant à payer : <strong>{{ montant }} FCFA</strong><br />
+    Numéro Orange Money : <strong>77 XX XX XX</strong>
+  </div>
+
+  <form method="post">
+    {% csrf_token %} {{ form.as_p }}
+
+    <button class="btn btn-success">Confirmer paiement</button>
+  </form>
+</div>
+{% endblock %}

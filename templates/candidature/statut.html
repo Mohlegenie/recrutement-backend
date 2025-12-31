@@ -1,0 +1,15 @@
+<h2>Statut de votre candidature</h2>
+
+<p>
+Paiement :
+{% if candidature.paiement_confirme %}
+    <strong style="color:green;">Confirmé</strong>
+{% else %}
+    <strong style="color:red;">En attente</strong>
+{% endif %}
+</p>
+
+<p>
+Candidature :
+<strong>{{ candidature.get_statut_display }}</strong>
+</p>

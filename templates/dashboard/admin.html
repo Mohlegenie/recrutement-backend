@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard Admin{% endblock %}
+
+{% block content %}
+<h2>Dashboard Administrateur</h2>
+
+<div class="table-responsive">
+<table class="table table-bordered table-hover">
+<thead class="table-success">
+<tr>
+    <th>Nom</th>
+    <th>Prénom</th>
+    <th>Paiement</th>
+    <th>Statut</th>
+    <th>Action</th>
+</tr>
+</thead>
+
+<tbody>
+{% for c in candidatures %}
+<tr>
+    <td>{{ c.nom }}</td>
+    <td>{{ c.prenom }}</td>
+    <td>
+        {% if c.paiement_confirme %}
+            <span class="badge bg-success">Payé</span>
+        {% else %}
+            <span class="badge bg-danger">Non payé</span>
+        {% endif %}
+    </td>
+    <td>{{ c.get_statut_display }}</td>
+    <td>
+        {% if c.paiement_confirme %}
+            <a class="btn btn-sm btn-success" href="{% url 'changer_statut' c.id 'valide' %}">Valider</a>
+            <a class="btn btn-sm btn-danger" href="{% url 'changer_statut' c.id 'rejete' %}">Rejeter</a>
+        {% else %}
+            <span class="text-muted">Paiement requis</span>
+        {% endif %}
+    </td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Dépôt de candidature{% endblock %}
+
+{% block content %}
+<div class="card shadow p-4">
+    <h2 class="mb-4">Dépôt de candidature militaire</h2>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button class="btn btn-success mt-3">Déposer ma candidature</button>
+    </form>
+</div>
+{% endblock %}
